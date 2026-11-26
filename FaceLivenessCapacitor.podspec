@@ -47,7 +47,7 @@ Pod::Spec.new do |s|
         #{missing.join("\n  ")}
 
       They are the same binaries the native iOS app embeds. Get them from the
-      Face-LivenessDetection-iOS release (or the SDK repository) and drop them in
+      FaceLivenessDetection-iOS release and drop them in
       ios/Frameworks/, then run `pod install` again.
     MSG
   end

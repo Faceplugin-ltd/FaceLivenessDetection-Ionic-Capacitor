@@ -1,0 +1,28 @@
+PODS:
+  - Capacitor (6.2.2):
+    - CapacitorCordova
+  - CapacitorCordova (6.2.2)
+  - FaceLivenessCapacitor (0.2.0):
+    - Capacitor
+
+DEPENDENCIES:
+  - "Capacitor (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorCordova (from `../../node_modules/@capacitor/ios`)"
+  - FaceLivenessCapacitor (from `../../..`)
+
+EXTERNAL SOURCES:
+  Capacitor:
+    :path: "../../node_modules/@capacitor/ios"
+  CapacitorCordova:
+    :path: "../../node_modules/@capacitor/ios"
+  FaceLivenessCapacitor:
+    :path: "../../.."
+
+SPEC CHECKSUMS:
+  Capacitor: 6591a78b923b7e6dde28506ffeea820356e68013
+  CapacitorCordova: c2c76283b5c00cf6073bab0b1311e3b10bd17254
+  FaceLivenessCapacitor: adb3d3217444134eba4ff818e080844521050e2d
+
+PODFILE CHECKSUM: 27a9faabce021ca0398936fd36c928dca8f278f0
+
+COCOAPODS: 1.17.0

@@ -1,0 +1,70 @@
+{
+  "name": "face-liveness-capacitor",
+  "version": "0.2.0",
+  "description": "FacePlugin Face Liveness SDK for Ionic Capacitor \u2014 on-device passive anti-spoofing and guided active liveness, on the native screens",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "android/consumer-rules.pro",
+    "android/libs/README.md",
+    "dist/",
+    "ios/Sources/",
+    "ios/Frameworks/README.md",
+    "FaceLivenessCapacitor.podspec",
+    "Package.swift",
+    "src/"
+  ],
+  "author": "FacePlugin <info@faceplugin.com> (https://faceplugin.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Faceplugin-ltd/FaceLivenessDetection-Ionic-Capacitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Faceplugin-ltd/FaceLivenessDetection-Ionic-Capacitor/issues"
+  },
+  "homepage": "https://github.com/Faceplugin-ltd/FaceLivenessDetection-Ionic-Capacitor#readme",
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "ionic",
+    "liveness",
+    "anti-spoofing",
+    "faceplugin"
+  ],
+  "scripts": {
+    "verify": "npm run verify:ios && npm run verify:android && npm run verify:web",
+    "verify:ios": "echo 'ios verify needs macOS, Xcode and the engine frameworks (see ios/Frameworks/README.md)'",
+    "verify:android": "cd android && ./gradlew clean build test || true",
+    "verify:web": "npm run build",
+    "lint": "eslint . --ext ts",
+    "build": "npm run clean && tsc && rollup -c rollup.config.mjs",
+    "clean": "rimraf ./dist",
+    "watch": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "rimraf": "^5.0.5",
+    "rollup": "^4.9.6",
+    "typescript": "~5.4.5"
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=6.0.0"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  }
+}

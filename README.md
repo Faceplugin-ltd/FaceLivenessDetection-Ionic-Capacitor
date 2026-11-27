@@ -18,11 +18,13 @@
 ## Quick start
 
 - [ ] Clone [FaceLivenessDetection-Ionic-Capacitor](https://github.com/Faceplugin-ltd/FaceLivenessDetection-Ionic-Capacitor)
-- [ ] `npm install && npm run build` in the plugin, then `npm install` in `example/`
-- [ ] Put the engine at `example/android/libfacesdk/facerecognitionsdk.aar` — [Get the engine](#get-the-engine)
-- [ ] On macOS, add the four iOS frameworks to `ios/Frameworks/`, then `npx cap sync ios`
-- [ ] `python run_android.py` (or `python run_ios.py`) with a **physical** phone plugged in
+- [ ] Engine binaries (auto-downloaded by the runner, or place them yourself) — [Get the engine](#get-the-engine)
+- [ ] `python run_android.py` (or `python run_ios.py` on macOS) with a **physical** phone plugged in
 - [ ] Home status shows **Ready** → **Active liveness** / **Passive liveness** unlock
+
+That is the whole setup. The scripts do the rest: `npm install`, the plugin and example builds,
+`npx cap sync`, and the install onto the phone. They need Node 18+ and JDK 17 (plus Xcode 15+ on
+macOS) on PATH, and stop with a named hint if anything is missing.
 
 ## Introduction
 
@@ -121,14 +123,15 @@ The engine is the same binary the native apps run, and it is not in git.
 example/android/libfacesdk/facerecognitionsdk.aar
 ```
 
-Download it from the
-[FaceRecognition-LivenessDetection-Android release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-Android/releases/tag/latest),
-copy it from `FaceLivenessDetection-Android/libs/`, or let `run_android.py` place it for you. AGP
+Download `facerecognitionsdk.aar` from the
+[FaceRecognition-LivenessDetection-Android Releases](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-Android/releases/tag/latest)
+page, or run `python run_android.py` — it downloads missing binaries from Releases. AGP
 refuses `implementation(files("…aar"))` on a library module — which is what a Capacitor plugin is —
 so the engine always arrives through `:libfacesdk`.
 
-**iOS** — four bundles, from the
-[FaceRecognition-LivenessDetection-iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest):
+**iOS** — four bundles from **`runtime.zip`** on the
+[FaceRecognition-LivenessDetection-iOS Releases](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest)
+page (`run_ios.py` downloads and stages them if missing):
 
 ```text
 ios/Frameworks/facerecognitionsdk.framework
@@ -146,8 +149,8 @@ build rather than as a link error.
 python run_android.py     # or: python run_ios.py
 ```
 
-The runner installs, builds the plugin and the example, places the engine if it can find it, syncs
-Capacitor and starts the app. By hand:
+The runner installs, builds the plugin and the example, downloads the engine from Releases if
+missing, syncs Capacitor and starts the app. By hand:
 
 ```bash
 npm install && npm run build
